@@ -1,0 +1,9 @@
+{
+  "name": "agent-memory",
+  "description": "Cross-project agent memory system — templates, rules, hooks, and skills for persistent coding agent context",
+  "version": "1.0.0",
+  "author": {
+    "name": "renxiaobo"
+  },
+  "license": "MIT"
+}
