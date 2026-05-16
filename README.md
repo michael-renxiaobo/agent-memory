@@ -22,8 +22,10 @@ agent-memory-plugin/
 ├── README.md                   ← 本文件
 ├── AGENTS.md                   ← 项目根模板（复制到用户项目）
 ├── CLAUDE.md / .cursorrules / GEMINI.md  ← 3 行指针模板
-├── create-agent-memory.sh      ← 一键脚手架
-├── .claude-plugin/plugin.json
+├── create-agent-memory.sh      ← 一键脚手架（不走插件机制也能用）
+├── .claude-plugin/
+│   ├── plugin.json             ← 插件元信息
+│   └── marketplace.json        ← 单插件 marketplace 元信息
 ├── skills/
 │   ├── agent-memory-init/      ← 初始化（自动从 package.json 推导）
 │   └── agent-memory-audit/     ← 健康检查（含漂移检测）
@@ -43,16 +45,36 @@ agent-memory-plugin/
 
 ## 安装
 
+本仓库同时是一个 **Claude Code marketplace**（单插件）+ 该插件本身。
+
+### 方式 1：从 GitHub 安装（推荐，团队成员一行搞定）
+
 ```bash
-# 开发模式
-ln -s /path/to/agent-memory-plugin ~/.claude/plugins/agent-memory
+/plugin marketplace add https://github.com/michael-renxiaobo/agent-memory
+/plugin install agent-memory@agent-memory
 ```
 
-在 `~/.claude/settings.json`：
-```json
-{
-  "enabledPlugins": { "agent-memory@local": true }
-}
+### 方式 2：本地路径（开发模式，改一行立即生效）
+
+```bash
+/plugin marketplace add /path/to/this/cloned/repo
+/plugin install agent-memory@agent-memory
+```
+
+### 方式 3：纯 CLI 不走 plugin 系统
+
+仓库根的 `create-agent-memory.sh` 不依赖插件机制，可以独立运行：
+
+```bash
+cd /your/project
+bash /path/to/agent-memory/create-agent-memory.sh
+```
+
+### 升级
+
+```bash
+/plugin marketplace update agent-memory
+/plugin install agent-memory@agent-memory   # 重新装到最新
 ```
 
 ## 在项目中使用
