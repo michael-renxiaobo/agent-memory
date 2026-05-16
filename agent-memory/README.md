@@ -1,88 +1,38 @@
-# Agent Memory
+# agent-memory/
 
-> 跨项目的 Agent 记忆系统。每个新项目复制此目录，按需填写。
+> 团队共享的项目记忆。提交到 Git。
 
-## 快速开始（新项目）
+## 文件
 
-**方式一：用 skill 自动初始化**（推荐）
+| 文件 | 作用 | 谁维护 |
+|---|---|---|
+| [`MEMORY.md`](MEMORY.md) | 索引。Agent 启动只读这个，按需展开下面 | 自动 / 偶尔人工 |
+| [`conventions.md`](conventions.md) | 项目特有、工具强制不了的约定 | 团队 |
+| [`current-state.md`](current-state.md) | 当前阶段、阻塞、下一步 | 团队（开 sprint 时改） |
+| [`decisions/`](decisions/) | 关键技术决策，一个文件一个 | 谁做决策谁加 |
+| `local/developer.local.md` | 你个人的踩坑（**不进 Git**） | 你 |
 
-在 Claude Code 中调用 `/agent-memory-init` skill，自动完成目录创建和填写引导。
+## 怎么用
 
-**方式二：手动**
+**Agent**：先读项目根的 `AGENTS.md`，按需再读 `MEMORY.md` 索引展开具体文件。**不要一次性全读**。
 
-```bash
-cp -r agent-memory/ /path/to/new-project/agent-memory/
-cp agent-memory/AGENTS.md /path/to/new-project/
-cp agent-memory/.cursorrules /path/to/new-project/
-cp agent-memory/GEMINI.md /path/to/new-project/
-rm -rf /path/to/new-project/agent-memory/local/*
-```
+**人**：
+- 做了重要决策 → 加文件到 `decisions/`，更新 `MEMORY.md` 索引
+- sprint 切换 → 改 `current-state.md`
+- 发现工具拦不住的项目特有约定 → 加到 `conventions.md`
+- 个人踩坑 → 写 `local/developer.local.md`，过段时间提炼有价值的到上面
 
-然后填写：
-1. `project.md` — 项目身份、技术栈、架构、命令
-2. `rules/conventions.md` — 项目级约定
-3. `rules/deploy.md` — 构建和发布流程
-4. 根级 `AGENTS.md` / `.cursorrules` / `GEMINI.md` — 填入项目名和关键规则
-5. 不适用的 rules 文件删除（如非前端项目删 `frontend/`，无后端删 `backend/`）
+## 不要写在这里
 
-## Skills
+- 缩进、命名、commit 格式 → 给 ESLint / Prettier / commitlint / CI
+- 技术栈版本、命令 → agent 自己读 `package.json` / `Makefile`
+- "我们用 React" → 看依赖就知道
+- 注释式的"做了什么" → 那是 git log 的事
 
-| Skill | 命令 | 用途 |
-|-------|------|------|
-| agent-memory-init | `/agent-memory-init` | 初始化 agent-memory 目录并引导填写 |
-| agent-memory-audit | `/agent-memory-audit` | 审查 memory 完整性、一致性、时效性 |
-| agent-memory-sync | `/agent-memory-sync` | 同步最新模板到已有项目（不覆盖已填内容） |
+写在这里的判据：**6 个月后会有人问 why、新人会踩、工具拦不住**。
 
-Skills 在 `skills/` 目录，配置到 Claude Code 后可直接用斜杠命令调用。
+## 维护
 
-## Agent 阅读顺序
-
-| 顺序 | 文件 | 作用 |
-|------|------|------|
-| 1 | 根级 `AGENTS.md` / `CLAUDE.md` | 入口，指向 agent-memory |
-| 2 | [project.md](project.md) | 项目身份、技术栈、当前状态 |
-| 3 | [rules/conventions.md](rules/conventions.md) | 项目级约定（**必读**） |
-| 4 | [rules/](rules/) 其他文件 | 通用规范约束 |
-| 5 | [local/developer.local.md](local/developer.local.md) | 历史踩坑、经验教训 |
-
-## 优先级
-
-```
-rules/ > project.md > local/ > 当前会话
-```
-
-## 目录
-
-```
-agent-memory/
-├── README.md                  # 本文件
-├── project.md                 # 项目身份（每个项目填写）
-├── AGENTS.md                  # 根级入口（复制到项目根）
-├── .cursorrules               # Cursor 入口（复制到项目根）
-├── GEMINI.md                  # Gemini 入口（复制到项目根）
-├── rules/                     # 程序记忆（跨项目复用）
-│   ├── conventions.md         # 项目级约定（每个项目填写）
-│   ├── code-style.md          # 代码风格
-│   ├── git.md                 # Git 工作流
-│   ├── testing.md             # 测试要求
-│   ├── api-design.md          # API 设计
-│   ├── deploy.md              # 部署流程
-│   ├── security.md            # 安全要求
-│   ├── frontend/react.md      # React 约定
-│   └── backend/
-│       ├── python.md          # Python 约定
-│       └── node.md            # Node.js 约定
-├── hooks/                     # 自动捕获 hooks
-│   ├── capture-decision.sh    # 捕获用户纠正
-│   └── capture-bugfix.sh      # 捕获 bug 修复
-└── local/                     # 情景记忆（不上传 Git，不迁移）
-    └── developer.local.md     # 踩坑 + 决策 + 教训
-```
-
-## 维护原则
-
-1. 规则必须**可执行** — "代码要优雅"是废话，"单文件不超过300行"是规则
-2. 单文件**不超过 200 行** — 超了就拆分
-3. 规则不能**自相矛盾** — 不同文件对同一行为的要求必须一致
-4. `local/` 经验**定期清理** — 过时的删掉，有价值的提炼到 rules/
-5. **先改再记** — 改了规则/架构，同步更新 memory 文件
+- 每 1–2 周跑 `/agent-memory-audit` 检查漂移
+- `current-state.md` 超过 30 天没改 → 多半过时了
+- 决策被推翻 → 旧文件改 `状态: superseded by xxx.md`，**不要删**

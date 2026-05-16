@@ -1,101 +1,104 @@
 # Agent Memory
 
-> 跨项目的 Coding Agent 记忆系统 — Claude Code 插件
+> 跨项目、跨 Agent 的团队记忆系统 — Claude Code 插件。
+>
+> 给团队的项目装一份**可提交到 Git、所有 agent 都读得到、自动检查漂移**的上下文。新人和 AI 不再重复踩坑。
 
-让 Agent 在每次会话中自动加载项目上下文、编码规范、历史经验，行为一致，不再重复踩坑。
+## v2 的设计取舍
 
-## 功能
+| 决定 | 原因 |
+|---|---|
+| **删除通用 rules**（code-style / git / testing 等） | ESLint / Prettier / commitlint / CI 已经强制，agent context 里再写一份是重复且会冲突 |
+| **`project.md` → `current-state.md` + `decisions/`** | 技术栈/命令让 agent 自己读 `package.json`；只存"代码里读不出来的 why" |
+| **新增 `MEMORY.md` 索引** | Agent 启动只读索引，按需展开。`v1` 全量加载约 1800 行，`v2` 通常 < 100 行 |
+| **唯一入口 AGENTS.md** | `.cursorrules` / `GEMINI.md` / `CLAUDE.md` 都是 3 行指针 |
+| **删除 grep hooks，新增可选语义 hook** | v1 hooks 写空 stub 没价值；v2 用 `claude -p` 做语义提炼，opt-in |
+| **删除 `agent-memory-sync` skill** | 模板表面收敛后不再需要 |
 
-| Skill | 命令 | 用途 |
-|-------|------|------|
-| 初始化 | `/agent-memory-init` | 在当前项目创建 agent-memory 目录并引导填写 |
-| 审查 | `/agent-memory-audit` | 检查 memory 完整性、一致性、时效性 |
-| 同步 | `/agent-memory-sync` | 将最新模板同步到已有项目（不覆盖已填内容） |
+## 目录
+
+```
+agent-memory-plugin/
+├── README.md                   ← 本文件
+├── AGENTS.md                   ← 项目根模板（复制到用户项目）
+├── CLAUDE.md / .cursorrules / GEMINI.md  ← 3 行指针模板
+├── create-agent-memory.sh      ← 一键脚手架
+├── .claude-plugin/plugin.json
+├── skills/
+│   ├── agent-memory-init/      ← 初始化（自动从 package.json 推导）
+│   └── agent-memory-audit/     ← 健康检查（含漂移检测）
+├── hooks/                      ← 可选语义 Stop hook
+│   ├── README.md
+│   └── extract-learnings.sh
+└── agent-memory/               ← 模板目录（复制到用户项目的 agent-memory/）
+    ├── README.md
+    ├── MEMORY.md               ← 索引
+    ├── conventions.md          ← 项目特有、工具强制不了的约定
+    ├── current-state.md        ← 当前阶段 / 阻塞 / 下一步
+    ├── decisions/              ← 一个关键决策一个文件
+    │   └── README.md
+    └── local/                  ← 个人经验，gitignored
+        └── developer.local.md
+```
 
 ## 安装
 
 ```bash
-# 本地安装（开发模式）
-ln -s /path/to/agent-memory ~/.claude/plugins/agent-memory
-
-# 或从 GitHub 安装
-/plugin install agent-memory@your-marketplace
+# 开发模式
+ln -s /path/to/agent-memory-plugin ~/.claude/plugins/agent-memory
 ```
 
-在 `~/.claude/settings.json` 启用：
-
+在 `~/.claude/settings.json`：
 ```json
 {
-  "enabledPlugins": {
-    "agent-memory@local": true
-  }
+  "enabledPlugins": { "agent-memory@local": true }
 }
 ```
 
-## 快速使用
+## 在项目中使用
 
 ```bash
-# 1. 在项目中初始化
+# 1. 初始化（在你的项目根运行）
 /agent-memory-init
+# 或：bash /path/to/agent-memory-plugin/create-agent-memory.sh
 
-# 2. 定期审查
+# 2. 填 AGENTS.md / agent-memory/conventions.md / agent-memory/current-state.md
+#    init skill 已经从 package.json 帮你预填了大部分，看 <!-- FILL --> 标记补剩下的
+
+# 3. 提交到 Git，团队共享
+git add AGENTS.md CLAUDE.md .cursorrules GEMINI.md agent-memory/
+git commit -m "chore: add agent memory"
+
+# 4. 周期性体检
 /agent-memory-audit
-
-# 3. 模板更新后同步
-/agent-memory-sync
 ```
 
-## 目录结构
+## 优先级
 
 ```
-agent-memory/
-├── .claude-plugin/
-│   └── plugin.json              # 插件元数据
-├── skills/
-│   ├── agent-memory-init/
-│   │   └── SKILL.md             # 初始化 skill
-│   ├── agent-memory-audit/
-│   │   └── SKILL.md             # 审查 skill
-│   └── agent-memory-sync/
-│       └── SKILL.md             # 同步 skill
-├── agent-memory/                # 模板文件（复制到项目中）
-│   ├── project.md               # 项目身份
-│   ├── README.md                # 模板说明
-│   ├── AGENTS.md                # 多 Agent 入口
-│   ├── .cursorrules             # Cursor 入口
-│   ├── GEMINI.md                # Gemini 入口
-│   ├── rules/
-│   │   ├── conventions.md       # 项目级约定
-│   │   ├── code-style.md        # 代码风格
-│   │   ├── git.md               # Git 工作流
-│   │   ├── testing.md           # 测试要求
-│   │   ├── api-design.md        # API 设计
-│   │   ├── deploy.md            # 部署流程
-│   │   ├── security.md          # 安全要求
-│   │   ├── frontend/react.md    # React 约定
-│   │   └── backend/
-│   │       ├── python.md        # Python 约定
-│   │       └── node.md          # Node.js 约定
-│   ├── hooks/
-│   │   ├── capture-decision.sh  # 捕获用户纠正
-│   │   └── capture-bugfix.sh    # 捕获 bug 修复
-│   └── local/
-│       └── developer.local.md   # 经验记录
-└── create-agent-memory.sh       # 一键初始化脚本
+agent-memory/conventions.md   ← 团队规范
+agent-memory/decisions/        ← why
+agent-memory/current-state.md  ← 当前状态
+agent-memory/local/            ← 个人经验（不进 Git）
+当前会话                       ← 临时上下文
 ```
 
-## 记忆优先级
+## 多 Agent 兼容
 
-```
-rules/ 规范 > project.md 知识 > local/ 经验 > 当前会话
-```
+| Agent | 入口 |
+|---|---|
+| Claude Code | `CLAUDE.md` → 指向 `AGENTS.md` |
+| Cursor | `.cursorrules` → 指向 `AGENTS.md` |
+| Gemini CLI | `GEMINI.md` → 指向 `AGENTS.md` |
+| Copilot / Codex / 其他 | 直接读 `AGENTS.md`（已成行业共识） |
 
-## 多 Agent 支持
+## 与 Anthropic auto-memory 的关系
 
-一份规则，多平台使用：
-- **Claude Code** — 通过此插件 + CLAUDE.md
-- **Cursor** — .cursorrules 自动识别
-- **Gemini CLI** — GEMINI.md 自动识别
+Anthropic 的 auto-memory（`~/.claude/projects/<proj>/memory/`）是**个人记忆**，不进 Git。
+本插件是**团队记忆**，进 Git。两者互补：
+
+| 你的偏好 / 你踩的坑 | → auto-memory |
+| 团队规范 / 项目决策 / 当前状态 | → agent-memory（本插件） |
 
 ## License
 

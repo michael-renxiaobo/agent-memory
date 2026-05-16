@@ -1,7 +1,7 @@
 {
   "name": "agent-memory",
-  "description": "Cross-project agent memory system — templates, rules, hooks, and skills for persistent coding agent context",
-  "version": "1.0.0",
+  "description": "Team-shared agent memory for projects — slim templates, drift-checking audit, semantic Stop hook. Multi-agent compatible (Claude Code / Cursor / Gemini / Copilot).",
+  "version": "2.0.0",
   "author": {
     "name": "renxiaobo"
   },
