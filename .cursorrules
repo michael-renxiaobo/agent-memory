@@ -1,25 +1,5 @@
-# Cursor Rules
+# Cursor
 
-> 此文件等同于 AGENTS.md，供 Cursor 读取。
-> 规范内容见 `agent-memory/rules/` 目录。
+本项目的 agent 指引在仓库根目录的 `AGENTS.md`。开始任何工作前先读它。
 
-## 项目
-
-<!-- FILL: 一句话描述项目 -->
-
-## 关键规则
-
-<!-- FILL: 从 conventions.md 提取最关键的规则 -->
-
-1. <!-- FILL -->
-2. <!-- FILL -->
-3. <!-- FILL -->
-
-## 命令
-
-| 操作 | 命令 |
-|------|------|
-| 开发 | <!-- FILL --> |
-| 构建 | <!-- FILL --> |
-
-完整规范：`agent-memory/rules/`
+详细规范和决策在 `agent-memory/`，按 `agent-memory/MEMORY.md` 索引按需展开。
