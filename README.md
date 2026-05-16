@@ -17,30 +17,32 @@
 
 ## 目录
 
+仓库根 = marketplace；插件本体在 `plugins/agent-memory/`（Claude Code plugin 系统要求插件必须是 marketplace 的子目录）。
+
 ```
-agent-memory-plugin/
-├── README.md                   ← 本文件
-├── AGENTS.md                   ← 项目根模板（复制到用户项目）
-├── CLAUDE.md / .cursorrules / GEMINI.md  ← 3 行指针模板
-├── create-agent-memory.sh      ← 一键脚手架（不走插件机制也能用）
+agent-memory-repo/                         ← marketplace 根
+├── README.md                              ← 本文件
 ├── .claude-plugin/
-│   ├── plugin.json             ← 插件元信息
-│   └── marketplace.json        ← 单插件 marketplace 元信息
-├── skills/
-│   ├── agent-memory-init/      ← 初始化（自动从 package.json 推导）
-│   └── agent-memory-audit/     ← 健康检查（含漂移检测）
-├── hooks/                      ← 可选语义 Stop hook
-│   ├── README.md
-│   └── extract-learnings.sh
-└── agent-memory/               ← 模板目录（复制到用户项目的 agent-memory/）
-    ├── README.md
-    ├── MEMORY.md               ← 索引
-    ├── conventions.md          ← 项目特有、工具强制不了的约定
-    ├── current-state.md        ← 当前阶段 / 阻塞 / 下一步
-    ├── decisions/              ← 一个关键决策一个文件
-    │   └── README.md
-    └── local/                  ← 个人经验，gitignored
-        └── developer.local.md
+│   └── marketplace.json                   ← marketplace 元信息（指向 plugins/agent-memory）
+└── plugins/
+    └── agent-memory/                      ← 插件本体
+        ├── .claude-plugin/plugin.json     ← 插件元信息
+        ├── AGENTS.md                      ← 项目根模板（复制到用户项目根）
+        ├── CLAUDE.md / .cursorrules / GEMINI.md  ← 3 行指针模板
+        ├── create-agent-memory.sh         ← 一键脚手架（不走插件机制也能用）
+        ├── skills/
+        │   ├── agent-memory-init/         ← 初始化（自动从 package.json 推导）
+        │   └── agent-memory-audit/        ← 健康检查（含漂移检测）
+        ├── hooks/                         ← 可选语义 Stop hook
+        │   ├── README.md
+        │   └── extract-learnings.sh
+        └── agent-memory/                  ← 模板目录（复制到用户项目的 agent-memory/）
+            ├── README.md
+            ├── MEMORY.md                  ← 索引
+            ├── conventions.md
+            ├── current-state.md
+            ├── decisions/README.md
+            └── local/developer.local.md
 ```
 
 ## 安装
@@ -63,11 +65,11 @@ agent-memory-plugin/
 
 ### 方式 3：纯 CLI 不走 plugin 系统
 
-仓库根的 `create-agent-memory.sh` 不依赖插件机制，可以独立运行：
+`plugins/agent-memory/create-agent-memory.sh` 不依赖插件机制，可以独立运行：
 
 ```bash
 cd /your/project
-bash /path/to/agent-memory/create-agent-memory.sh
+bash /path/to/agent-memory/plugins/agent-memory/create-agent-memory.sh
 ```
 
 ### 升级
@@ -82,7 +84,7 @@ bash /path/to/agent-memory/create-agent-memory.sh
 ```bash
 # 1. 初始化（在你的项目根运行）
 /agent-memory-init
-# 或：bash /path/to/agent-memory-plugin/create-agent-memory.sh
+# 或：bash /path/to/agent-memory/plugins/agent-memory/create-agent-memory.sh
 
 # 2. 填 AGENTS.md / agent-memory/conventions.md / agent-memory/current-state.md
 #    init skill 已经从 package.json 帮你预填了大部分，看 <!-- FILL --> 标记补剩下的

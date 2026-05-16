@@ -13,7 +13,7 @@
         "name": "renxiaobo"
       },
       "category": "development",
-      "source": ".",
+      "source": "./plugins/agent-memory",
       "homepage": "https://github.com/michael-renxiaobo/agent-memory"
     }
   ]
