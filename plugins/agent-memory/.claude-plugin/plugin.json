@@ -1,9 +1,13 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "agent-memory",
-  "description": "Team-shared agent memory for projects — slim templates, drift-checking audit, semantic Stop hook. Multi-agent compatible (Claude Code / Cursor / Gemini / Copilot).",
   "version": "2.0.0",
+  "description": "Team-shared agent memory for projects — slim templates, drift-checking audit, semantic Stop hook. Multi-agent compatible (Claude Code / Cursor / Gemini / Copilot).",
   "author": {
     "name": "renxiaobo"
   },
-  "license": "MIT"
+  "homepage": "https://github.com/michael-renxiaobo/agent-memory",
+  "repository": "https://github.com/michael-renxiaobo/agent-memory",
+  "license": "MIT",
+  "keywords": ["memory", "agent-memory", "context", "team", "onboarding", "agents"]
 }

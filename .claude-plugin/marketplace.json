@@ -1,5 +1,5 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "agent-memory",
   "description": "Single-plugin marketplace for the agent-memory plugin: team-shared agent memory with drift-checking audit and an opt-in semantic Stop hook.",
   "owner": {
@@ -8,13 +8,16 @@
   "plugins": [
     {
       "name": "agent-memory",
+      "source": "./plugins/agent-memory",
       "description": "Team-shared agent memory for projects — slim templates, drift-checking audit, semantic Stop hook. Multi-agent compatible (Claude Code / Cursor / Gemini / Copilot).",
       "author": {
         "name": "renxiaobo"
       },
+      "homepage": "https://github.com/michael-renxiaobo/agent-memory",
+      "repository": "https://github.com/michael-renxiaobo/agent-memory",
+      "license": "MIT",
       "category": "development",
-      "source": "./plugins/agent-memory",
-      "homepage": "https://github.com/michael-renxiaobo/agent-memory"
+      "keywords": ["memory", "agent-memory", "context", "team", "onboarding", "agents"]
     }
   ]
 }
