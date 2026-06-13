@@ -16,6 +16,16 @@ Audit the project's `agent-memory/` for completeness, drift, and staleness.
 
 ## Steps
 
+### 0. Run the deterministic lint first
+Steps 1, 2, 5, and 6 below are fully static — run them in one shot:
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/agent-memory-lint.sh" <project>
+```
+It checks structure, unfilled `<!-- FILL -->` markers, `MEMORY.md` link
+integrity, and decisions hygiene, then exits non-zero if there are errors.
+Use its output for those checks; spend your own reasoning on the parts a script
+can't do — staleness (step 3) and drift vs. the actual code (step 4).
+
 ### 1. Structure check
 Verify these exist:
 - `<project>/AGENTS.md` (root)
