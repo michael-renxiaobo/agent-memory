@@ -48,15 +48,15 @@ If they say "I'll fill it in later" → leave `<!-- FILL -->` markers and contin
 
 ### 4. Copy template files
 
-The plugin's template is at `${CLAUDE_PLUGIN_ROOT}` (the agent-memory plugin install location). Copy:
+The plugin's templates live under `${CLAUDE_PLUGIN_ROOT}/templates/` (the agent-memory plugin install location). Copy:
 
 | From | To | Note |
 |------|----|------|
-| `${PLUGIN}/AGENTS.md` | `<project>/AGENTS.md` | Pre-fill commands and one-liner from step 2 |
-| `${PLUGIN}/CLAUDE.md` | `<project>/CLAUDE.md` | Verbatim (3-line pointer) |
-| `${PLUGIN}/.cursorrules` | `<project>/.cursorrules` | Verbatim |
-| `${PLUGIN}/GEMINI.md` | `<project>/GEMINI.md` | Verbatim |
-| `${PLUGIN}/agent-memory/` | `<project>/agent-memory/` | Whole directory; pre-fill `current-state.md` and `conventions.md` |
+| `${PLUGIN}/templates/AGENTS.md` | `<project>/AGENTS.md` | Pre-fill commands and one-liner from step 2 |
+| `${PLUGIN}/templates/CLAUDE.md` | `<project>/CLAUDE.md` | Verbatim (3-line pointer) |
+| `${PLUGIN}/templates/.cursorrules` | `<project>/.cursorrules` | Verbatim |
+| `${PLUGIN}/templates/GEMINI.md` | `<project>/GEMINI.md` | Verbatim |
+| `${PLUGIN}/templates/agent-memory/` | `<project>/agent-memory/` | Whole directory; pre-fill `current-state.md` and `conventions.md` |
 
 Do not overwrite existing files at the destination — abort and report instead.
 

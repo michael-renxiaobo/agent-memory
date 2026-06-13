@@ -27,8 +27,6 @@ agent-memory-repo/                         ← marketplace 根
 └── plugins/
     └── agent-memory/                      ← 插件本体
         ├── .claude-plugin/plugin.json     ← 插件元信息
-        ├── AGENTS.md                      ← 项目根模板（复制到用户项目根）
-        ├── CLAUDE.md / .cursorrules / GEMINI.md  ← 3 行指针模板
         ├── create-agent-memory.sh         ← 一键脚手架（不走插件机制也能用）
         ├── skills/
         │   ├── agent-memory-init/         ← 初始化（自动从 package.json 推导）
@@ -36,13 +34,16 @@ agent-memory-repo/                         ← marketplace 根
         ├── hooks/                         ← 可选语义 Stop hook
         │   ├── README.md
         │   └── extract-learnings.sh
-        └── agent-memory/                  ← 模板目录（复制到用户项目的 agent-memory/）
-            ├── README.md
-            ├── MEMORY.md                  ← 索引
-            ├── conventions.md
-            ├── current-state.md
-            ├── decisions/README.md
-            └── local/developer.local.md
+        └── templates/                     ← 复制到用户项目的模板（不作为插件自身上下文）
+            ├── AGENTS.md                  ← 项目根模板（复制到用户项目根）
+            ├── CLAUDE.md / .cursorrules / GEMINI.md  ← 3 行指针模板
+            └── agent-memory/              ← 模板目录（复制到用户项目的 agent-memory/）
+                ├── README.md
+                ├── MEMORY.md              ← 索引
+                ├── conventions.md
+                ├── current-state.md
+                ├── decisions/README.md
+                └── local/developer.local.md
 ```
 
 ## 安装
