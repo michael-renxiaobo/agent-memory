@@ -2,3 +2,6 @@
 .omc/
 *.swp
 *.swo
+
+# Per-developer experience log (agent-memory plugin, dogfooded)
+agent-memory/local/

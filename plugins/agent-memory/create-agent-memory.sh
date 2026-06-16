@@ -4,14 +4,15 @@
 # Run from the target project's root:
 #   bash /path/to/agent-memory-plugin/create-agent-memory.sh
 #
-# The script reads canonical templates from the plugin source (this script's
-# directory) and copies them into ./AGENTS.md, ./.cursorrules, ./GEMINI.md,
-# ./CLAUDE.md, and ./agent-memory/. It refuses to overwrite existing files.
+# The script reads canonical templates from the plugin's templates/ directory
+# and copies them into ./AGENTS.md, ./.cursorrules, ./GEMINI.md, ./CLAUDE.md,
+# and ./agent-memory/. It refuses to overwrite existing files.
 
 set -euo pipefail
 
-# Plugin source = the directory this script lives in
+# Plugin source = the directory this script lives in; templates live under templates/
 SRC="$(cd "$(dirname "$0")" && pwd)"
+TPL="$SRC/templates"
 DST="$(pwd)"
 
 if [ "$SRC" = "$DST" ]; then
@@ -32,13 +33,13 @@ for f in AGENTS.md .cursorrules GEMINI.md CLAUDE.md; do
   if [ -e "$DST/$f" ]; then
     echo "  skip  $f (already exists)"
   else
-    cp "$SRC/$f" "$DST/$f"
+    cp "$TPL/$f" "$DST/$f"
     echo "  add   $f"
   fi
 done
 
 # Template directory
-cp -R "$SRC/agent-memory" "$DST/agent-memory"
+cp -R "$TPL/agent-memory" "$DST/agent-memory"
 echo "  add   agent-memory/"
 
 # Ensure local/ exists but is empty (it ships with a sample developer.local.md)
